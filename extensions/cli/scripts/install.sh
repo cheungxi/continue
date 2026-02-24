@@ -97,11 +97,12 @@ detect_platform() {
     esac
 
     case "$arch" in
-        x86_64|amd64)  ARCH="x64" ;;
-        arm64|aarch64) ARCH="arm64" ;;
-        armv7l)        ARCH="armv7l" ;;
-        i386|i686)     error "32-bit systems are not supported" ;;
-        *)             error "Unsupported architecture: $arch" ;;
+        x86_64|amd64)    ARCH="x64" ;;
+        arm64|aarch64)   ARCH="arm64" ;;
+        armv7l)          ARCH="armv7l" ;;
+        loongarch64)     ARCH="loong64" ;;
+        i386|i686)       error "32-bit systems are not supported" ;;
+        *)               error "Unsupported architecture: $arch" ;;
     esac
 
     info "Detected platform: $PLATFORM-$ARCH"

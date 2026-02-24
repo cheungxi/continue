@@ -107,10 +107,16 @@ async function package(target, os, arch, exe) {
     "win32-x64": "@lancedb/vectordb-win32-x64-msvc",
     "win32-arm64": "@lancedb/vectordb-win32-x64-msvc", // they don't have a win32-arm64 build
   }[target];
-  await installNodeModuleInTempDirAndCopyToCurrent(
-    lancePackageToInstall,
-    "@lancedb",
-  );
+  if (!lancePackageToInstall) {
+    console.warn(
+      `[warn] No LanceDB package available for target: ${target}. Indexing features will be unavailable.`,
+    );
+  } else {
+    await installNodeModuleInTempDirAndCopyToCurrent(
+      lancePackageToInstall,
+      "@lancedb",
+    );
+  }
 
   // *** sqlite ***
   await downloadSqliteBinary(target);

@@ -79,7 +79,11 @@ async function downloadRipgrep(target, targetDir) {
   // Get the ripgrep release file name for the target
   const releaseFile = TARGET_TO_RIPGREP_RELEASE[target];
   if (!releaseFile) {
-    throw new Error(`Unsupported target: ${target}`);
+    console.warn(
+      `[warn] No pre-built ripgrep binary available for target: ${target}. ` +
+        `Please install ripgrep via your system package manager.`,
+    );
+    return null;
   }
 
   const platform = target.split("-")[0];

@@ -37,7 +37,7 @@ function autodetectPlatformAndArch() {
     arm: "arm64",
     arm64: "arm64",
     ia32: "x64",
-    loong64: "arm64",
+    loong64: "loong64",
     mips: "arm64",
     mipsel: "arm64",
     ppc: "x64",

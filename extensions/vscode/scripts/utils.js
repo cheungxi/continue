@@ -230,6 +230,12 @@ async function downloadSqliteBinary(target) {
     "win32-x64":
       "https://github.com/TryGhost/node-sqlite3/releases/download/v5.1.7/sqlite3-v5.1.7-napi-v3-win32-x64.tar.gz",
   }[target];
+  if (!downloadUrl) {
+    console.warn(
+      `[warn] No pre-built sqlite3 binary available for target: ${target}. sqlite3 will need to be built from source.`,
+    );
+    return;
+  }
   execCmdSync(
     `curl -L -o ../../core/node_modules/sqlite3/build.tar.gz ${downloadUrl}`,
   );
@@ -276,6 +282,13 @@ async function downloadRipgrepBinary(target) {
     "win32-x64":
       "https://github.com/microsoft/ripgrep-prebuilt/releases/download/v13.0.0-10/ripgrep-v13.0.0-10-x86_64-pc-windows-msvc.zip",
   }[target];
+
+  if (!downloadUrl) {
+    console.warn(
+      `[warn] No pre-built ripgrep binary available for target: ${target}. Please install ripgrep via your system package manager.`,
+    );
+    return;
+  }
 
   if (target.startsWith("win")) {
     execCmdSync(

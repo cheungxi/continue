@@ -70,7 +70,7 @@ export function debounced(delay: number, fn: (...args: any[]) => void) {
 }
 
 type Platform = "mac" | "linux" | "windows" | "unknown";
-type Architecture = "x64" | "arm64" | "unknown";
+type Architecture = "x64" | "arm64" | "loong64" | "unknown";
 
 export function getPlatform(): Platform {
   const platform = os.platform();
@@ -91,6 +91,8 @@ export function getArchitecture(): Architecture {
     return "x64";
   } else if (arch === "arm64" || arch === "arm") {
     return "arm64";
+  } else if (arch === "loong64") {
+    return "loong64";
   } else {
     return "unknown";
   }

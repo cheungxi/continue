@@ -45,6 +45,18 @@ describe("isUnsupportedPlatform", () => {
 
     expect(platformCheck.isUnsupported).toBe(false);
   });
+
+  it("should not be unsupported when os is linux loong64", async () => {
+    const { platform, arch } = await import("node:os");
+    vi.mocked(platform).mockReturnValue("linux");
+    vi.mocked(arch).mockReturnValue("loong64");
+
+    const { isUnsupportedPlatform } = await import("./util");
+
+    const platformCheck = isUnsupportedPlatform();
+
+    expect(platformCheck.isUnsupported).toBe(false);
+  });
 });
 
 describe("isExtensionPrerelease", () => {

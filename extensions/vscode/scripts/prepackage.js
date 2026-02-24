@@ -440,22 +440,12 @@ void (async () => {
   );
 
   // Validate the all of the necessary files are present
-  validateFilesPresent([
+  const filesToValidate = [
     // Queries used to create the index for @code context provider
     "tree-sitter/code-snippet-queries/c_sharp.scm",
 
     // Queries used for @outline and @highlights context providers
     "tag-qry/tree-sitter-c_sharp-tags.scm",
-
-    // onnx runtime bindngs
-    `bin/napi-v3/${os}/${arch}/onnxruntime_binding.node`,
-    `bin/napi-v3/${os}/${arch}/${
-      isMacTarget
-        ? "libonnxruntime.1.14.0.dylib"
-        : isLinuxTarget
-          ? "libonnxruntime.so.1.14.0"
-          : "onnxruntime.dll"
-    }`,
 
     // Code/styling for the sidebar
     "gui/assets/index.js",
@@ -488,8 +478,35 @@ void (async () => {
 
     // out/node_modules (to be accessed by extension.js)
     `out/node_modules/@vscode/ripgrep/bin/rg${exe}`,
-    `out/node_modules/@lancedb/vectordb-${target}${isWinTarget ? "-msvc" : ""}${isLinuxTarget ? "-gnu" : ""}/index.node`,
-  ]);
+  ];
+
+  if (packageDirName) {
+    filesToValidate.push(
+      `out/node_modules/@lancedb/vectordb-${target}${isWinTarget ? "-msvc" : ""}${isLinuxTarget ? "-gnu" : ""}/index.node`,
+    );
+  }
+
+  // onnxruntime-node binaries are not available for all architectures (e.g. loong64),
+  // so only validate them when the arch subdirectory exists.
+  const onnxBindingPath = `bin/napi-v3/${os}/${arch}/onnxruntime_binding.node`;
+  if (fs.existsSync(onnxBindingPath)) {
+    filesToValidate.unshift(
+      onnxBindingPath,
+      `bin/napi-v3/${os}/${arch}/${
+        isMacTarget
+          ? "libonnxruntime.1.14.0.dylib"
+          : isLinuxTarget
+            ? "libonnxruntime.so.1.14.0"
+            : "onnxruntime.dll"
+      }`,
+    );
+  } else {
+    console.warn(
+      `[warn] onnxruntime-node binaries not found for ${target}. The extension will fall back to onnxruntime-web/WASM.`,
+    );
+  }
+
+  validateFilesPresent(filesToValidate);
 
   console.log(
     `[timer] Prepackage completed in ${Date.now() - startTime}ms - finished at ${new Date().toISOString()}`,

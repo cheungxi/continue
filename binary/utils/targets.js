@@ -8,6 +8,7 @@ const ALL_TARGETS = [
   "darwin-arm64",
   "linux-x64",
   "linux-arm64",
+  "linux-loong64",
   "win32-x64",
 ];
 

@@ -114,6 +114,7 @@ fun getOsAndArchTarget(): String {
     val arch = when {
         osArch.contains("aarch64") || (osArch.contains("arm") && osArch.contains("64")) -> "arm64"
         osArch.contains("amd64") || osArch.contains("x86_64") -> "x64"
+        osArch.contains("loongarch64") -> "loong64"
         else -> "x64"
     }
 
